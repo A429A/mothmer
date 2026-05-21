@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مثمر | Mothmer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%);
+            margin: 0 auto 20px;
+            border: 4px solid #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: profilePulse 2s ease-in-out infinite;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        @keyframes profilePulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(245, 245, 245, 0.1);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(245, 245, 245, 0.2);
+            }
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #d0d0d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-bio {
+            font-size: 15px;
+            color: #b0b0b0;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .links-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #3a3a3a 0%, #2f2f2f 100%);
+            border: 2px solid #4a4a4a;
+            border-radius: 12px;
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(245, 245, 245, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .link-btn:hover::before {
+            left: 100%;
+        }
+
+        .link-btn:hover {
+            border-color: #f5f5f5;
+            background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 245, 245, 0.1);
+        }
+
+        .link-btn span {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .link-btn.support {
+            background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%);
+            border: 2px solid #6a6a6a;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .link-btn.support:hover {
+            border-color: #f5f5f5;
+            background: linear-gradient(135deg, #5a5a5a 0%, #4a4a4a 100%);
+            box-shadow: 0 12px 30px rgba(245, 245, 245, 0.15);
+        }
+
+        .link-btn.support-purple {
+            background: linear-gradient(135deg, #6a4a8a 0%, #5a3a7a 100%);
+            border: 2px solid #8a6aaa;
+            margin-top: 10px;
+        }
+
+        .link-btn.support-purple:hover {
+            border-color: #b08acc;
+            background: linear-gradient(135deg, #7a5a9a 0%, #6a4a8a 100%);
+            box-shadow: 0 12px 30px rgba(176, 138, 204, 0.25);
+        }
+
+        .support-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #f5f5f5;
+            color: #2d2d2d;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #4a4a4a, transparent);
+            margin: 30px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #3a3a3a 0%, #2f2f2f 100%);
+            border: 1px solid #4a4a4a;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f5f5f5;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8a8a8a;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #6a6a6a;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #4a4a4a;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 16px;
+                padding: 30px 20px;
+            }
+
+            .profile-name {
+                font-size: 28px;
+            }
+
+            .link-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-image" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABIAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWm5ybnJ2eoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k='); background-position: center 20%; background-size: cover;"></div>
+            <h1 class="profile-name">مثمر</h1>
+            <p class="profile-bio">Mothmer | Creator | Streamer</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">▶️</div>
+                <div class="stat-label">YT & Kick</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">🎬</div>
+                <div class="stat-label">Creator</div>
+            </div>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+            <!-- Kick Link -->
+            <a href="https://kick.com/mothmer-1" target="_blank" class="link-btn">
+                <span>🎮</span>
+                Kick - مباشر والبث المباشر
+            </a>
+
+            <!-- YouTube Link -->
+            <a href="https://www.youtube.com/@mothmer.5" target="_blank" class="link-btn">
+                <span>▶️</span>
+                YouTube - فيديوهات
+            </a>
+
+            <!-- Instagram Link -->
+            <a href="https://www.instagram.com/mothmer.1/" target="_blank" class="link-btn">
+                <span>📷</span>
+                Instagram - تابعني
+            </a>
+
+            <!-- Discord Link -->
+            <a href="https://discord.gg/3tm8FkV4zD" target="_blank" class="link-btn">
+                <span>💜</span>
+                Discord - الكوميونيتي
+            </a>
+
+            <!-- Support Link (Last with Purple) -->
+            <a href="https://streamelements.com/mothmer.1/tip" target="_blank" class="link-btn support-purple">
+                <span style="font-size: 24px;">❤️</span>
+                ادعمني - Support الآن
+                <div class="support-badge">⭐</div>
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>جميع الروابط والحسابات في مكان واحد ✨</p>
+            <p style="margin-top: 8px; font-size: 11px; color: #5a5a5a;">© مثمر | Mothmer</p>
+        </div>
+    </div>
+</body>
+</html>
